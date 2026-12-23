@@ -112,3 +112,8 @@ button,a{touch-action:manipulation}
 .whatsapp-float:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 12px 34px #0008,0 0 0 7px #25d3662b}
 .whatsapp-float svg{width:34px;height:34px;fill:#fff}
 @media(max-width:700px){.page-section{padding-top:65px}.contact-page-layout{grid-template-columns:1fr;gap:25px}.whatsapp-float{right:17px;bottom:17px;width:56px;height:56px}.whatsapp-float svg{width:31px;height:31px}}
+
+
+/* Section heading refinements */
+.section h2{font-size:clamp(40px,4.8vw,59px)}
+@media(max-width:700px){.section h2{font-size:clamp(37px,9.5vw,44px)}}
