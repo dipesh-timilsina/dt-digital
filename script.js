@@ -2,12 +2,12 @@
 const CONTACT_ENDPOINT = "https://formspree.io/f/mnpvovye";
 
 const projects = [
-  {name:"CreateMyCV",type:"CV builder",glyph:"CV",description:"Create and customize a professional CV with editable templates and PDF export.",url:"https://createmycv.vercel.app/",code:""},
-  {name:"MyEasyBill",type:"Restaurant billing",glyph:"₨",description:"A lightweight restaurant billing and order management app for everyday operations.",url:"https://myeasybill.vercel.app/",code:"https://github.com/dipesh-timilsina/RestaurantBilling"},
-  {name:"BuyList",type:"Shopping list app",glyph:"✓",description:"An offline-first shopping list for organizing items, budgets and shared lists.",url:"https://yourbuylist.vercel.app/",code:"https://github.com/dipesh-timilsina/BuyList"},
-  {name:"MyAppointment",type:"Appointment scheduler",glyph:"◷",description:"A clinic appointment platform with patient booking and administration features.",url:"https://appointmentscheduler.ethiodeploy.app/",code:"https://github.com/dipesh-timilsina/AppointmentScheduler"},
-  {name:"SyncText",type:"Real-time collaboration",glyph:"↔",description:"A shared-room experience for exchanging text and files in real time.",url:"https://synctext.vercel.app/",code:"https://github.com/dipesh-timilsina/LiveText"},
-  {name:"Personal Portfolio",type:"Portfolio website",glyph:"DT",description:"A personal portfolio showcasing projects, skills and digital work.",url:"https://timilsinadipesh.com.np/",code:"https://github.com/dipesh-timilsina"}
+  {name:"CreateMyCV",type:"CV builder",glyph:"CV",description:"Create and customize a professional CV with editable templates and PDF export.",url:"https://createmycv.vercel.app/"},
+  {name:"MyEasyBill",type:"Restaurant billing",glyph:"₨",description:"A lightweight restaurant billing and order management app for everyday operations.",url:"https://myeasybill.vercel.app/"},
+  {name:"BuyList",type:"Shopping list app",glyph:"✓",description:"An offline-first shopping list for organizing items, budgets and shared lists.",url:"https://yourbuylist.vercel.app/"},
+  {name:"MyAppointment",type:"Appointment scheduler",glyph:"◷",description:"A clinic appointment platform with patient booking and administration features.",url:"https://appointmentscheduler.ethiodeploy.app/"},
+  {name:"SyncText",type:"Real-time collaboration",glyph:"↔",description:"A shared-room experience for exchanging text and files in real time.",url:"https://synctext.vercel.app/"},
+  {name:"Personal Website",type:"Personal portfolio",glyph:"DT",description:"My personal website featuring my background, skills, projects and digital work.",url:"https://timilsinadipesh.com.np/"}
 ];
 
 const products = [
@@ -52,7 +52,7 @@ const resources = [
 ].map(([name,category,description,icon,url])=>({name,category,description,icon,url}));
 
 const projectGrid=document.querySelector("#projectGrid");
-projectGrid.innerHTML=projects.map(p=>`<article class="project-card"><div class="project-visual"><div class="project-glyph">${p.glyph}</div></div><div class="project-body"><span class="project-type">${p.type}</span><h3>${p.name}</h3><p>${p.description}</p><div class="project-links">${p.url?`<a href="${p.url}" target="_blank" rel="noopener noreferrer">Visit project ↗</a>`:""}${p.code?`<a href="${p.code}" target="_blank" rel="noopener noreferrer">Source code ↗</a>`:""}</div></div></article>`).join("");
+projectGrid.innerHTML=projects.map(p=>`<article class="project-card"><div class="project-visual"><div class="project-glyph">${p.glyph}</div></div><div class="project-body"><span class="project-type">${p.type}</span><h3>${p.name}</h3><p>${p.description}</p><div class="project-links">${p.url?`<a href="${p.url}" target="_blank" rel="noopener noreferrer">Visit project ↗</a>`:""}</div></div></article>`).join("");
 
 document.querySelector("#productList").innerHTML=products.map(p=>`<article class="product-item"><div class="product-symbol">${p.symbol}</div><div><strong>${p.name}</strong><span>${p.desc}</span>${p.url?`<a href="${p.url}" target="_blank" rel="noopener noreferrer">Explore product ↗</a>`:'<span>In development</span>'}</div></article>`).join("");
 
