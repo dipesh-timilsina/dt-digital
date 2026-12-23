@@ -94,3 +94,9 @@ button,a{touch-action:manipulation}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
+
+
+/* WhatsApp contact option */
+.whatsapp-aside{color:inherit;transition:border-color .2s,background .2s}
+.whatsapp-aside:hover .contact-aside-icon{background:#25d36626;color:#65e58e}
+.whatsapp-aside .whatsapp-arrow{display:inline!important;margin-left:5px;color:#65d98a}
