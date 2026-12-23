@@ -117,3 +117,8 @@ button,a{touch-action:manipulation}
 /* Section heading refinements */
 .section h2{font-size:clamp(40px,4.8vw,59px)}
 @media(max-width:700px){.section h2{font-size:clamp(37px,9.5vw,44px)}}
+
+
+/* Make section eyebrow titles more prominent */
+.section-head .eyebrow,.about-layout .eyebrow{font-size:14px;letter-spacing:.16em;font-weight:700}
+@media(max-width:700px){.section-head .eyebrow,.about-layout .eyebrow{font-size:12px}}
