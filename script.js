@@ -1,6 +1,6 @@
 // DT Digital site content. Update these arrays to add or edit projects and resources.
 // Replace YOUR_FORM_ID with the endpoint ID from your Formspree form.
-const FORMSPREE_ENDPOINT = "https://formspree.io/f/YOUR_FORM_ID";
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/mnpvovye";
 
 const projects = [
   {name:"Create MY CV",type:"CV builder",glyph:"CV",description:"Create and customize a professional CV with editable templates and PDF export.",url:"https://createmycv.vercel.app/",code:""},
