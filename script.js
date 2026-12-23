@@ -2,7 +2,7 @@
 const CONTACT_ENDPOINT = "https://formspree.io/f/mnpvovye";
 
 const projects = [
-  {name:"Create MY CV",type:"CV builder",glyph:"CV",description:"Create and customize a professional CV with editable templates and PDF export.",url:"https://createmycv.vercel.app/",code:""},
+  {name:"CreateMyCV",type:"CV builder",glyph:"CV",description:"Create and customize a professional CV with editable templates and PDF export.",url:"https://createmycv.vercel.app/",code:""},
   {name:"MyEasyBill",type:"Restaurant billing",glyph:"₨",description:"A lightweight restaurant billing and order management app for everyday operations.",url:"https://myeasybill.vercel.app/",code:"https://github.com/dipesh-timilsina/RestaurantBilling"},
   {name:"BuyList",type:"Shopping list app",glyph:"✓",description:"An offline-first shopping list for organizing items, budgets and shared lists.",url:"https://yourbuylist.vercel.app/",code:"https://github.com/dipesh-timilsina/BuyList"},
   {name:"MyAppointment",type:"Appointment scheduler",glyph:"◷",description:"A clinic appointment platform with patient booking and administration features.",url:"https://appointmentscheduler.ethiodeploy.app/",code:"https://github.com/dipesh-timilsina/AppointmentScheduler"},
@@ -11,7 +11,7 @@ const projects = [
 ];
 
 const products = [
-  {name:"Create MY CV",desc:"Build and customize a professional CV with editable templates.",url:"https://createmycv.vercel.app/",symbol:"CV"},
+  {name:"CreateMyCV",desc:"Build and customize a professional CV with editable templates.",url:"https://createmycv.vercel.app/",symbol:"CV"},
   {name:"BuyList",desc:"Keep shopping lists organized, anywhere.",url:"https://yourbuylist.vercel.app/",symbol:"BL"},
   {name:"MyEasyBill",desc:"Simple billing for restaurants and cafés.",url:"https://myeasybill.vercel.app/",symbol:"MB"},
   {name:"SyncText",desc:"Share text and files in real time.",url:"https://synctext.vercel.app/",symbol:"ST"},
