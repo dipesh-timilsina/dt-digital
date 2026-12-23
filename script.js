@@ -1,6 +1,7 @@
 // DT Digital shared site behaviour.
 const CONTACT_ENDPOINT = "https://formspree.io/f/mnpvovye";
 const projects = [
+{name:"Watchdog",type:"Website monitoring",glyph:"WD",description:"A personal website-monitoring dashboard with checks every two minutes, response times, recent incidents and a private owner admin panel.",url:"https://watchdog.dipeshtimilsina.com.np/"},
 {name:"CreateMyCV",type:"CV builder",glyph:"CV",description:"Create and customize a professional CV with editable templates and PDF export.",url:"https://createmycv.vercel.app/"},
 {name:"MyEasyBill",type:"Restaurant billing",glyph:"₨",description:"A lightweight restaurant billing and order management app for everyday operations.",url:"https://myeasybill.vercel.app/"},
 {name:"BuyList",type:"Shopping list app",glyph:"✓",description:"An offline-first shopping list for organizing items, budgets and shared lists.",url:"https://yourbuylist.vercel.app/"},
