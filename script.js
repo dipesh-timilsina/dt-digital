@@ -1,6 +1,5 @@
 // DT Digital site content. Update these arrays to add or edit projects and resources.
-// Replace YOUR_FORM_ID with the endpoint ID from your Formspree form.
-const FORMSPREE_ENDPOINT = "https://formspree.io/f/mnpvovye";
+const CONTACT_ENDPOINT = "https://formspree.io/f/mnpvovye";
 
 const projects = [
   {name:"Create MY CV",type:"CV builder",glyph:"CV",description:"Create and customize a professional CV with editable templates and PDF export.",url:"https://createmycv.vercel.app/",code:""},
@@ -79,16 +78,13 @@ const formSubmit=document.querySelector("#formSubmit");
 contactForm.addEventListener("submit",async e=>{
   e.preventDefault();
   if(contactForm.elements._gotcha.value)return;
-  if(FORMSPREE_ENDPOINT.includes("YOUR_FORM_ID")){
-    formNote.textContent="The form layout is ready, but Formspree is not connected yet. Add your Formspree endpoint ID in script.js to receive enquiries.";
-    return;
-  }
+  
   const originalLabel=formSubmit.innerHTML;
   formSubmit.disabled=true;
   formSubmit.textContent="Sending…";
   formNote.textContent="Sending your enquiry securely…";
   try{
-    const response=await fetch(FORMSPREE_ENDPOINT,{method:"POST",body:new FormData(contactForm),headers:{Accept:"application/json"}});
+    const response=await fetch(CONTACT_ENDPOINT,{method:"POST",body:new FormData(contactForm),headers:{Accept:"application/json"}});
     if(response.ok){
       contactForm.reset();
       formNote.textContent="Thanks! Your enquiry has been sent successfully. We'll be in touch.";
