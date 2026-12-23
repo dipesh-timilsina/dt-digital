@@ -1,22 +1,22 @@
 // DT Digital site content. Update these arrays to add or edit projects and resources.
-const CONTACT_EMAIL = ""; // Add the business inbox here before launch, e.g. "hello@yourdomain.com".
+// Replace YOUR_FORM_ID with the endpoint ID from your Formspree form.
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/YOUR_FORM_ID";
 
 const projects = [
-  {name:"EditMyCV",type:"CV builder",glyph:"CV",description:"A browser-based CV editor with professional templates, flexible sections and PDF export.",url:"https://createmycv.vercel.app/",code:"https://github.com/dipesh-timilsina/editmycv"},
+  {name:"Create MY CV",type:"CV builder",glyph:"CV",description:"Create and customize a professional CV with editable templates and PDF export.",url:"https://createmycv.vercel.app/",code:""},
   {name:"MyEasyBill",type:"Restaurant billing",glyph:"₨",description:"A lightweight restaurant billing and order management app for everyday operations.",url:"https://myeasybill.vercel.app/",code:"https://github.com/dipesh-timilsina/RestaurantBilling"},
   {name:"BuyList",type:"Shopping list app",glyph:"✓",description:"An offline-first shopping list for organizing items, budgets and shared lists.",url:"https://yourbuylist.vercel.app/",code:"https://github.com/dipesh-timilsina/BuyList"},
   {name:"MyAppointment",type:"Appointment scheduler",glyph:"◷",description:"A clinic appointment platform with patient booking and administration features.",url:"https://appointmentscheduler.ethiodeploy.app/",code:"https://github.com/dipesh-timilsina/AppointmentScheduler"},
   {name:"SyncText",type:"Real-time collaboration",glyph:"↔",description:"A shared-room experience for exchanging text and files in real time.",url:"https://synctext.vercel.app/",code:"https://github.com/dipesh-timilsina/LiveText"},
-  {name:"EasyOnline",type:"Business platform",glyph:"EO",description:"A no-code website-building concept for nearby small shops and medical stores.",url:"",code:""}
+  {name:"Personal Portfolio",type:"Portfolio website",glyph:"DT",description:"A personal portfolio showcasing projects, skills and digital work.",url:"https://timilsinadipesh.com.np/",code:"https://github.com/dipesh-timilsina"}
 ];
 
 const products = [
-  {name:"EditMyCV",desc:"Create and customize a professional CV.",url:"https://createmycv.vercel.app/",symbol:"CV"},
+  {name:"Create MY CV",desc:"Build and customize a professional CV with editable templates.",url:"https://createmycv.vercel.app/",symbol:"CV"},
   {name:"BuyList",desc:"Keep shopping lists organized, anywhere.",url:"https://yourbuylist.vercel.app/",symbol:"BL"},
   {name:"MyEasyBill",desc:"Simple billing for restaurants and cafés.",url:"https://myeasybill.vercel.app/",symbol:"MB"},
   {name:"SyncText",desc:"Share text and files in real time.",url:"https://synctext.vercel.app/",symbol:"ST"},
-  {name:"MyAppointment",desc:"A simpler way to manage clinic appointments.",url:"https://appointmentscheduler.ethiodeploy.app/",symbol:"MA"},
-  {name:"EasyOnline",desc:"A website builder concept for local businesses.",url:"",symbol:"EO"}
+  {name:"MyAppointment",desc:"A simpler way to manage clinic appointments.",url:"https://appointmentscheduler.ethiodeploy.app/",symbol:"MA"}
 ];
 
 const resources = [
@@ -73,13 +73,33 @@ toggle.addEventListener("click",()=>{const open=nav.classList.toggle("open");tog
 nav.addEventListener("click",e=>{if(e.target.closest("a")){nav.classList.remove("open");toggle.setAttribute("aria-expanded","false");}});
 document.querySelector("#year").textContent=new Date().getFullYear();
 
-document.querySelector("#contactForm").addEventListener("submit",e=>{
+const contactForm=document.querySelector("#contactForm");
+const formNote=document.querySelector("#formNote");
+const formSubmit=document.querySelector("#formSubmit");
+contactForm.addEventListener("submit",async e=>{
   e.preventDefault();
-  const form=e.currentTarget,data=new FormData(form);
-  const subject=encodeURIComponent("DT Digital project enquiry — "+data.get("service"));
-  const body=encodeURIComponent("Name: "+data.get("name")+"\nEmail: "+data.get("email")+"\nService: "+data.get("service")+"\n\nProject details:\n"+data.get("message"));
-  const recipient=CONTACT_EMAIL.trim();
-  if(!recipient){document.querySelector("#formNote").textContent="The contact form is ready, but the business email address has not been configured yet. Please add CONTACT_EMAIL in script.js before publishing.";return;}
-  window.location.href=`mailto:${recipient}?subject=${subject}&body=${body}`;
-  document.querySelector("#formNote").textContent="Your email app should open with the enquiry prepared. Please review and send it there.";
+  if(contactForm.elements._gotcha.value)return;
+  if(FORMSPREE_ENDPOINT.includes("YOUR_FORM_ID")){
+    formNote.textContent="The form layout is ready, but Formspree is not connected yet. Add your Formspree endpoint ID in script.js to receive enquiries.";
+    return;
+  }
+  const originalLabel=formSubmit.innerHTML;
+  formSubmit.disabled=true;
+  formSubmit.textContent="Sending…";
+  formNote.textContent="Sending your enquiry securely…";
+  try{
+    const response=await fetch(FORMSPREE_ENDPOINT,{method:"POST",body:new FormData(contactForm),headers:{Accept:"application/json"}});
+    if(response.ok){
+      contactForm.reset();
+      formNote.textContent="Thanks! Your enquiry has been sent successfully. We'll be in touch.";
+    }else{
+      const result=await response.json().catch(()=>({}));
+      formNote.textContent=result.errors?.map(error=>error.message).join(" ")||"Sorry, your message could not be sent. Please try again.";
+    }
+  }catch(error){
+    formNote.textContent="A network error occurred. Please check your connection and try again.";
+  }finally{
+    formSubmit.disabled=false;
+    formSubmit.innerHTML=originalLabel;
+  }
 });
